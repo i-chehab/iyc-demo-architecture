@@ -1,0 +1,40 @@
+{
+  "name": "iyc-d03-architectural-experience",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IYC concept demo D03 — fictional architecture studio & interactive villa (not client work, not a real property).",
+  "packageManager": "pnpm@10.34.9",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "dev": "next dev -H 127.0.0.1 -p 4173",
+    "build": "next build",
+    "start": "node scripts/serve-static.mjs out",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "assets:model": "blender -b --factory-startup -P blender/build_villa.py -- --out public/models/villa.glb",
+    "assets:renders": "blender -b --factory-startup -P blender/build_villa.py -- --render .renders-raw && node scripts/encode-renders.mjs",
+    "test:e2e": "playwright test",
+    "assets": "pnpm assets:model && pnpm assets:renders"
+  },
+  "dependencies": {
+    "@react-three/drei": "10.7.9",
+    "@react-three/fiber": "9.8.2",
+    "gsap": "3.15.1",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.19.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "typescript": "5.9.3"
+  }
+}

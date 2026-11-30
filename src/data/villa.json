@@ -1,0 +1,1199 @@
+{
+ "_comment": "Single source of truth for Villa Rawda (fictional concept). Plan coordinates in metres: x east, y south (SVG convention). Consumed by blender/build_villa.py (3D model + renders) and by the site (floor plan, hotspots, camera views). Schematic only - not a survey, certified plan or engineering design.",
+ "levels": {
+  "L0": {
+   "floor": 0.0,
+   "height": 3.4,
+   "roof": 0.35
+  },
+  "L1": {
+   "floor": 3.75,
+   "height": 3.0,
+   "roof": 0.3
+  }
+ },
+ "site": {
+  "x0": -46,
+  "y0": -34,
+  "x1": 46,
+  "y1": 40
+ },
+ "plinth": {
+  "x0": -15.6,
+  "y0": -11.6,
+  "x1": 15.6,
+  "y1": 14.4,
+  "depth": 0.45
+ },
+ "rooms": [
+  {
+   "id": "entry",
+   "level": "L0",
+   "kind": "interior",
+   "rect": [
+    -15,
+    -3,
+    -9,
+    5
+   ],
+   "floor": "stone"
+  },
+  {
+   "id": "study",
+   "level": "L0",
+   "kind": "interior",
+   "rect": [
+    -15,
+    -11,
+    -7,
+    -3
+   ],
+   "floor": "timber"
+  },
+  {
+   "id": "living",
+   "level": "L0",
+   "kind": "interior",
+   "rect": [
+    -7,
+    -11,
+    7,
+    -3
+   ],
+   "floor": "timber"
+  },
+  {
+   "id": "kitchen",
+   "level": "L0",
+   "kind": "interior",
+   "rect": [
+    7,
+    -11,
+    15,
+    -3
+   ],
+   "floor": "stone"
+  },
+  {
+   "id": "guest",
+   "level": "L0",
+   "kind": "interior",
+   "rect": [
+    9,
+    -3,
+    15,
+    5
+   ],
+   "floor": "timber"
+  },
+  {
+   "id": "courtyard",
+   "level": "L0",
+   "kind": "exterior",
+   "rect": [
+    -9,
+    -3,
+    9,
+    5
+   ],
+   "floor": "paver"
+  },
+  {
+   "id": "terrace",
+   "level": "L0",
+   "kind": "exterior",
+   "rect": [
+    -15,
+    5,
+    15,
+    14
+   ],
+   "floor": "paver"
+  },
+  {
+   "id": "suite",
+   "level": "L1",
+   "kind": "interior",
+   "rect": [
+    -9,
+    -12,
+    5,
+    -3.5
+   ],
+   "floor": "timber"
+  }
+ ],
+ "pool": {
+  "rect": [
+   -11,
+   7.4,
+   5,
+   11.6
+  ],
+  "depth": 0.35
+ },
+ "rill": {
+  "rect": [
+   -0.3,
+   -1,
+   0.3,
+   7.4
+  ]
+ },
+ "beds": [
+  {
+   "rect": [
+    -7.6,
+    -1.6,
+    -2.2,
+    3.6
+   ]
+  },
+  {
+   "rect": [
+    2.2,
+    -1.6,
+    7.6,
+    3.6
+   ]
+  },
+  {
+   "rect": [
+    7,
+    12.2,
+    14.6,
+    13.8
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "level": "L0",
+   "a": [
+    -15,
+    -11
+   ],
+   "b": [
+    15,
+    -11
+   ],
+   "t": 0.4,
+   "mat": "stone",
+   "openings": [
+    {
+     "at": 4,
+     "w": 2.4,
+     "sill": 0.9,
+     "head": 2.6,
+     "type": "glass"
+    },
+    {
+     "at": 15,
+     "w": 10,
+     "sill": 0.0,
+     "head": 3.0,
+     "type": "glass",
+     "mullions": 4
+    },
+    {
+     "at": 26,
+     "w": 3.6,
+     "sill": 1.0,
+     "head": 2.4,
+     "type": "glass"
+    }
+   ]
+  },
+  {
+   "level": "L0",
+   "a": [
+    -15,
+    -11
+   ],
+   "b": [
+    -15,
+    5
+   ],
+   "t": 0.4,
+   "mat": "stone",
+   "openings": [
+    {
+     "at": 12,
+     "w": 2.0,
+     "sill": 0.0,
+     "head": 2.9,
+     "type": "door"
+    }
+   ]
+  },
+  {
+   "level": "L0",
+   "a": [
+    15,
+    -11
+   ],
+   "b": [
+    15,
+    5
+   ],
+   "t": 0.4,
+   "mat": "stone",
+   "openings": [
+    {
+     "at": 4,
+     "w": 3.0,
+     "sill": 1.0,
+     "head": 2.4,
+     "type": "glass"
+    },
+    {
+     "at": 12,
+     "w": 3.0,
+     "sill": 0.5,
+     "head": 2.6,
+     "type": "glass"
+    }
+   ]
+  },
+  {
+   "level": "L0",
+   "a": [
+    -15,
+    5
+   ],
+   "b": [
+    -9,
+    5
+   ],
+   "t": 0.4,
+   "mat": "stone",
+   "openings": [
+    {
+     "at": 3,
+     "w": 1.2,
+     "sill": 0.0,
+     "head": 3.0,
+     "type": "glass"
+    }
+   ]
+  },
+  {
+   "level": "L0",
+   "a": [
+    9,
+    5
+   ],
+   "b": [
+    15,
+    5
+   ],
+   "t": 0.4,
+   "mat": "stone",
+   "openings": [
+    {
+     "at": 3,
+     "w": 4.2,
+     "sill": 0.0,
+     "head": 2.8,
+     "type": "glass",
+     "mullions": 1
+    }
+   ]
+  },
+  {
+   "level": "L0",
+   "a": [
+    -9,
+    -3
+   ],
+   "b": [
+    9,
+    -3
+   ],
+   "t": 0.3,
+   "mat": "stone",
+   "openings": [
+    {
+     "at": 1.0,
+     "w": 1.4,
+     "sill": 0.0,
+     "head": 3.0,
+     "type": "glass"
+    },
+    {
+     "at": 9,
+     "w": 12.6,
+     "sill": 0.0,
+     "head": 3.0,
+     "type": "glass",
+     "mullions": 5
+    },
+    {
+     "at": 17.0,
+     "w": 1.4,
+     "sill": 0.0,
+     "head": 3.0,
+     "type": "glass"
+    }
+   ]
+  },
+  {
+   "level": "L0",
+   "a": [
+    -9,
+    -3
+   ],
+   "b": [
+    -9,
+    5
+   ],
+   "t": 0.3,
+   "mat": "stone",
+   "openings": [
+    {
+     "at": 4,
+     "w": 6.4,
+     "sill": 0.0,
+     "head": 3.0,
+     "type": "glass",
+     "mullions": 2
+    }
+   ]
+  },
+  {
+   "level": "L0",
+   "a": [
+    9,
+    -3
+   ],
+   "b": [
+    9,
+    5
+   ],
+   "t": 0.3,
+   "mat": "stone",
+   "openings": [
+    {
+     "at": 4.2,
+     "w": 3.2,
+     "sill": 0.0,
+     "head": 2.8,
+     "type": "glass",
+     "mullions": 1
+    }
+   ]
+  },
+  {
+   "level": "L0",
+   "a": [
+    -7,
+    -11
+   ],
+   "b": [
+    -7,
+    -3
+   ],
+   "t": 0.2,
+   "mat": "plaster",
+   "openings": [
+    {
+     "at": 7.25,
+     "w": 1.1,
+     "sill": 0.0,
+     "head": 2.7,
+     "type": "void"
+    }
+   ]
+  },
+  {
+   "level": "L0",
+   "a": [
+    7,
+    -11
+   ],
+   "b": [
+    7,
+    -3
+   ],
+   "t": 0.2,
+   "mat": "plaster",
+   "openings": [
+    {
+     "at": 4,
+     "w": 4.4,
+     "sill": 0.0,
+     "head": 2.9,
+     "type": "void"
+    }
+   ]
+  },
+  {
+   "level": "L0",
+   "a": [
+    -15,
+    -3
+   ],
+   "b": [
+    -9,
+    -3
+   ],
+   "t": 0.2,
+   "mat": "plaster",
+   "openings": [
+    {
+     "at": 3,
+     "w": 1.4,
+     "sill": 0.0,
+     "head": 2.7,
+     "type": "void"
+    }
+   ]
+  },
+  {
+   "level": "L0",
+   "a": [
+    9,
+    -3
+   ],
+   "b": [
+    15,
+    -3
+   ],
+   "t": 0.2,
+   "mat": "plaster",
+   "openings": [
+    {
+     "at": 3,
+     "w": 1.2,
+     "sill": 0.0,
+     "head": 2.7,
+     "type": "void"
+    }
+   ]
+  },
+  {
+   "level": "L1",
+   "a": [
+    -9,
+    -12
+   ],
+   "b": [
+    5,
+    -12
+   ],
+   "t": 0.3,
+   "mat": "timber",
+   "openings": [
+    {
+     "at": 8.5,
+     "w": 8,
+     "sill": 0.9,
+     "head": 2.3,
+     "type": "glass",
+     "mullions": 3
+    }
+   ]
+  },
+  {
+   "level": "L1",
+   "a": [
+    -9,
+    -3.5
+   ],
+   "b": [
+    5,
+    -3.5
+   ],
+   "t": 0.3,
+   "mat": "timber",
+   "openings": [
+    {
+     "at": 8.5,
+     "w": 9,
+     "sill": 0.0,
+     "head": 2.7,
+     "type": "glass",
+     "mullions": 3
+    }
+   ]
+  },
+  {
+   "level": "L1",
+   "a": [
+    -9,
+    -12
+   ],
+   "b": [
+    -9,
+    -3.5
+   ],
+   "t": 0.3,
+   "mat": "stone",
+   "openings": [
+    {
+     "at": 4.25,
+     "w": 0.8,
+     "sill": 0.3,
+     "head": 2.7,
+     "type": "glass"
+    }
+   ]
+  },
+  {
+   "level": "L1",
+   "a": [
+    5,
+    -12
+   ],
+   "b": [
+    5,
+    -3.5
+   ],
+   "t": 0.3,
+   "mat": "timber",
+   "openings": [
+    {
+     "at": 4.25,
+     "w": 2.4,
+     "sill": 0.6,
+     "head": 2.4,
+     "type": "glass"
+    }
+   ]
+  },
+  {
+   "level": "L1",
+   "a": [
+    -3,
+    -12
+   ],
+   "b": [
+    -3,
+    -3.5
+   ],
+   "t": 0.16,
+   "mat": "plaster",
+   "openings": [
+    {
+     "at": 5.5,
+     "w": 1.2,
+     "sill": 0.0,
+     "head": 2.4,
+     "type": "void"
+    }
+   ]
+  }
+ ],
+ "roofs": [
+  {
+   "level": "L0",
+   "rect": [
+    -15.8,
+    -11.8,
+    15.8,
+    -2.4
+   ]
+  },
+  {
+   "level": "L0",
+   "rect": [
+    -15.8,
+    -2.4,
+    -8.4,
+    5.8
+   ]
+  },
+  {
+   "level": "L0",
+   "rect": [
+    8.4,
+    -2.4,
+    15.8,
+    5.8
+   ]
+  },
+  {
+   "level": "L1",
+   "rect": [
+    -9.9,
+    -12.9,
+    5.9,
+    -2.3
+   ]
+  }
+ ],
+ "pergola": {
+  "rect": [
+   -8.4,
+   -2.4,
+   8.4,
+   0.6
+  ],
+  "z": 3.25,
+  "slat": 0.12,
+  "gap": 0.42
+ },
+ "louvres": [
+  {
+   "level": "L1",
+   "a": [
+    -4.5,
+    -3.2
+   ],
+   "b": [
+    5,
+    -3.2
+   ],
+   "z0": 0.0,
+   "z1": 2.9,
+   "fin": 0.06,
+   "depth": 0.22,
+   "gap": 0.32
+  }
+ ],
+ "stair": {
+  "rect": [
+   -6.6,
+   -10.4,
+   -5.4,
+   -4.6
+  ],
+  "dir": "south",
+  "rise": 3.75,
+  "steps": 20
+ },
+ "furniture": [
+  {
+   "id": "sofa",
+   "room": "living",
+   "level": "L0",
+   "rect": [
+    -3.2,
+    -6.9,
+    1.6,
+    -6.0
+   ],
+   "h": 0.42,
+   "mat": "linen",
+   "back": "north"
+  },
+  {
+   "id": "sofa2",
+   "room": "living",
+   "level": "L0",
+   "rect": [
+    2.4,
+    -8.6,
+    3.3,
+    -4.8
+   ],
+   "h": 0.42,
+   "mat": "linen",
+   "back": "east"
+  },
+  {
+   "id": "rug",
+   "room": "living",
+   "level": "L0",
+   "rect": [
+    -3.6,
+    -8.8,
+    2.2,
+    -4.4
+   ],
+   "h": 0.015,
+   "mat": "rug"
+  },
+  {
+   "id": "lowtable",
+   "room": "living",
+   "level": "L0",
+   "rect": [
+    -1.6,
+    -8.2,
+    0.6,
+    -7.3
+   ],
+   "h": 0.34,
+   "mat": "stone_dark"
+  },
+  {
+   "id": "hearth",
+   "room": "living",
+   "level": "L0",
+   "rect": [
+    -4.2,
+    -3.9,
+    4.2,
+    -3.4
+   ],
+   "h": 0.42,
+   "mat": "stone_dark"
+  },
+  {
+   "id": "island",
+   "room": "kitchen",
+   "level": "L0",
+   "rect": [
+    9.2,
+    -8.6,
+    13.2,
+    -7.6
+   ],
+   "h": 0.92,
+   "mat": "stone_dark"
+  },
+  {
+   "id": "counter",
+   "room": "kitchen",
+   "level": "L0",
+   "rect": [
+    8.0,
+    -10.8,
+    14.8,
+    -10.15
+   ],
+   "h": 0.92,
+   "mat": "timber"
+  },
+  {
+   "id": "dining",
+   "room": "kitchen",
+   "level": "L0",
+   "rect": [
+    9.6,
+    -5.6,
+    12.8,
+    -4.6
+   ],
+   "h": 0.75,
+   "mat": "timber",
+   "top": 0.06
+  },
+  {
+   "id": "bench_d1",
+   "room": "kitchen",
+   "level": "L0",
+   "rect": [
+    9.8,
+    -6.3,
+    12.6,
+    -5.9
+   ],
+   "h": 0.45,
+   "mat": "timber"
+  },
+  {
+   "id": "bench_d2",
+   "room": "kitchen",
+   "level": "L0",
+   "rect": [
+    9.8,
+    -4.3,
+    12.6,
+    -3.9
+   ],
+   "h": 0.45,
+   "mat": "timber"
+  },
+  {
+   "id": "shelves",
+   "room": "study",
+   "level": "L0",
+   "rect": [
+    -14.8,
+    -10.6,
+    -14.35,
+    -3.4
+   ],
+   "h": 2.6,
+   "mat": "timber"
+  },
+  {
+   "id": "desk",
+   "room": "study",
+   "level": "L0",
+   "rect": [
+    -11.8,
+    -7.4,
+    -9.6,
+    -6.6
+   ],
+   "h": 0.74,
+   "mat": "timber",
+   "top": 0.05
+  },
+  {
+   "id": "reading",
+   "room": "study",
+   "level": "L0",
+   "rect": [
+    -13.2,
+    -5.0,
+    -12.3,
+    -4.1
+   ],
+   "h": 0.42,
+   "mat": "linen",
+   "back": "west"
+  },
+  {
+   "id": "console",
+   "room": "entry",
+   "level": "L0",
+   "rect": [
+    -14.8,
+    -1.6,
+    -14.4,
+    0.0
+   ],
+   "h": 0.85,
+   "mat": "timber"
+  },
+  {
+   "id": "plinth",
+   "room": "entry",
+   "level": "L0",
+   "rect": [
+    -11.6,
+    2.4,
+    -10.8,
+    3.2
+   ],
+   "h": 1.0,
+   "mat": "stone"
+  },
+  {
+   "id": "bench_e",
+   "room": "entry",
+   "level": "L0",
+   "rect": [
+    -14.8,
+    2.2,
+    -14.35,
+    4.4
+   ],
+   "h": 0.45,
+   "mat": "stone_dark"
+  },
+  {
+   "id": "bed_g",
+   "room": "guest",
+   "level": "L0",
+   "rect": [
+    11.2,
+    -1.6,
+    13.4,
+    1.6
+   ],
+   "h": 0.5,
+   "mat": "linen",
+   "back": "east"
+  },
+  {
+   "id": "bed_s",
+   "room": "suite",
+   "level": "L1",
+   "rect": [
+    0.2,
+    -10.2,
+    2.6,
+    -7.2
+   ],
+   "h": 0.5,
+   "mat": "linen",
+   "back": "north"
+  },
+  {
+   "id": "bath",
+   "room": "suite",
+   "level": "L1",
+   "rect": [
+    -7.8,
+    -9.6,
+    -5.8,
+    -8.6
+   ],
+   "h": 0.55,
+   "mat": "stone"
+  },
+  {
+   "id": "vanity",
+   "room": "suite",
+   "level": "L1",
+   "rect": [
+    -8.8,
+    -6.6,
+    -8.3,
+    -4.4
+   ],
+   "h": 0.85,
+   "mat": "stone_dark"
+  },
+  {
+   "id": "lounge_s",
+   "room": "suite",
+   "level": "L1",
+   "rect": [
+    2.6,
+    -5.6,
+    3.6,
+    -4.6
+   ],
+   "h": 0.42,
+   "mat": "linen",
+   "back": "east"
+  },
+  {
+   "id": "lounger1",
+   "room": "terrace",
+   "level": "L0",
+   "rect": [
+    6.4,
+    8.0,
+    7.2,
+    10.0
+   ],
+   "h": 0.32,
+   "mat": "timber"
+  },
+  {
+   "id": "lounger2",
+   "room": "terrace",
+   "level": "L0",
+   "rect": [
+    7.8,
+    8.0,
+    8.6,
+    10.0
+   ],
+   "h": 0.32,
+   "mat": "timber"
+  },
+  {
+   "id": "bench_t",
+   "room": "terrace",
+   "level": "L0",
+   "rect": [
+    -14.4,
+    12.4,
+    -9.4,
+    12.9
+   ],
+   "h": 0.45,
+   "mat": "stone"
+  },
+  {
+   "id": "bench_c",
+   "room": "courtyard",
+   "level": "L0",
+   "rect": [
+    -1.8,
+    -2.0,
+    1.8,
+    -1.6
+   ],
+   "h": 0.45,
+   "mat": "stone"
+  }
+ ],
+ "trees": [
+  {
+   "x": -4.9,
+   "y": 1.0,
+   "r": 2.3,
+   "h": 5.2,
+   "kind": "olive"
+  },
+  {
+   "x": 4.9,
+   "y": 1.0,
+   "r": 2.0,
+   "h": 4.6,
+   "kind": "olive"
+  },
+  {
+   "x": 10.8,
+   "y": 13.0,
+   "r": 2.2,
+   "h": 4.8,
+   "kind": "olive"
+  },
+  {
+   "x": -20,
+   "y": 9,
+   "r": 2.6,
+   "h": 5.4,
+   "kind": "olive"
+  },
+  {
+   "x": 22,
+   "y": -4,
+   "r": 2.4,
+   "h": 5.0,
+   "kind": "olive"
+  },
+  {
+   "x": 20,
+   "y": 18,
+   "r": 2.8,
+   "h": 5.6,
+   "kind": "olive"
+  },
+  {
+   "x": -24,
+   "y": -14,
+   "r": 0.7,
+   "h": 9.0,
+   "kind": "cypress"
+  },
+  {
+   "x": -21.5,
+   "y": -15,
+   "r": 0.7,
+   "h": 10.0,
+   "kind": "cypress"
+  },
+  {
+   "x": -19,
+   "y": -16,
+   "r": 0.7,
+   "h": 8.6,
+   "kind": "cypress"
+  },
+  {
+   "x": 24,
+   "y": -16,
+   "r": 0.7,
+   "h": 9.4,
+   "kind": "cypress"
+  },
+  {
+   "x": 26.5,
+   "y": -14.5,
+   "r": 0.7,
+   "h": 8.2,
+   "kind": "cypress"
+  }
+ ],
+ "path": [
+  {
+   "rect": [
+    -34,
+    0.2,
+    -15.6,
+    1.8
+   ]
+  }
+ ],
+ "views": {
+  "exterior": {
+   "pos": [
+    30,
+    17,
+    34
+   ],
+   "target": [
+    0,
+    2,
+    1
+   ]
+  },
+  "entry": {
+   "pos": [
+    -5.51,
+    11.07,
+    14.57
+   ],
+   "target": [
+    -12,
+    0.8,
+    1
+   ]
+  },
+  "study": {
+   "pos": [
+    -5.01,
+    12.28,
+    4.21
+   ],
+   "target": [
+    -11.5,
+    0.6,
+    -7
+   ]
+  },
+  "living": {
+   "pos": [
+    4.22,
+    12.84,
+    8.34
+   ],
+   "target": [
+    -0.5,
+    0.8,
+    -7
+   ]
+  },
+  "kitchen": {
+   "pos": [
+    5.69,
+    12.28,
+    4.8
+   ],
+   "target": [
+    11,
+    0.6,
+    -7
+   ]
+  },
+  "guest": {
+   "pos": [
+    4.92,
+    11.1,
+    12.8
+   ],
+   "target": [
+    12,
+    0.6,
+    1
+   ]
+  },
+  "courtyard": {
+   "pos": [
+    -3.54,
+    7.45,
+    20.06
+   ],
+   "target": [
+    0,
+    1.2,
+    0
+   ]
+  },
+  "terrace": {
+   "pos": [
+    -25.6,
+    8.17,
+    26.7
+   ],
+   "target": [
+    -2,
+    0.5,
+    9
+   ]
+  },
+  "suite": {
+   "pos": [
+    6.26,
+    16.35,
+    6.75
+   ],
+   "target": [
+    -2,
+    4.2,
+    -8
+   ]
+  }
+ }
+}
