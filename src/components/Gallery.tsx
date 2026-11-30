@@ -1,18 +1,43 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { dictionaries, formatNumber, type Locale } from "@/i18n/content";
-import { GALLERY_ORDER, renderSrc, renderSrcSet } from "@/lib/renders";
+import type { Locale } from "@/i18n/content";
+import { formatNumber } from "@/i18n/format";
+import { IMG_H, IMG_W, imgSrc, imgSrcSet, type ImageId } from "@/lib/images";
 
-export default function Gallery({ locale }: { locale: Locale }) {
-  const t = dictionaries[locale];
-  const g = t.gallery;
+export interface GalleryItem {
+  id: ImageId;
+  title: string;
+  caption: string;
+}
+
+/** Image grid + <dialog> lightbox (keyboard: arrows step, Esc closes and returns focus). */
+export default function Gallery({
+  locale,
+  items,
+  label,
+  heading,
+  intro,
+  note,
+  labels: g,
+  id = "gallery",
+}: {
+  locale: Locale;
+  items: GalleryItem[];
+  label: string;
+  heading: string;
+  intro?: string;
+  note: string;
+  /** button labels (passed in so this client component does not bundle the copy dictionaries) */
+  labels: { open: string; close: string; prev: string; next: string };
+  id?: string;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const triggers = useRef<(HTMLButtonElement | null)[]>([]);
   const [index, setIndex] = useState(0);
   const openedFrom = useRef(0);
   const rtl = locale === "ar";
-  const n = GALLERY_ORDER.length;
+  const n = items.length;
 
   const open = (i: number) => {
     openedFrom.current = i;
@@ -20,20 +45,20 @@ export default function Gallery({ locale }: { locale: Locale }) {
     dialog.current?.showModal();
   };
   const step = (d: number) => setIndex((i) => (i + d + n) % n);
-  const id = GALLERY_ORDER[index];
+  const cur = items[index];
 
   return (
-    <section id="gallery" className="section gallery" aria-labelledby="gallery-title">
+    <section id={id} className="section gallery" aria-labelledby={`${id}-title`}>
       <div className="wrap section-head">
-        <p className="eyebrow">{g.label}</p>
-        <h2 id="gallery-title" className="h2">
-          {g.heading}
+        <p className="eyebrow">{label}</p>
+        <h2 id={`${id}-title`} className="h2">
+          {heading}
         </h2>
-        <p className="lede-sm">{g.intro}</p>
+        {intro && <p className="lede-sm">{intro}</p>}
       </div>
-      <ul className="wrap-wide gallery-grid">
-        {GALLERY_ORDER.map((rid, i) => (
-          <li key={rid} className={`g-item g-${i} reveal`}>
+      <ul className="wrap-wide gallery-grid" data-count={n}>
+        {items.map((it, i) => (
+          <li key={it.id} className={`g-item g-${i} reveal`}>
             <figure>
               <button
                 type="button"
@@ -42,33 +67,36 @@ export default function Gallery({ locale }: { locale: Locale }) {
                   triggers.current[i] = el;
                 }}
                 onClick={() => open(i)}
-                aria-label={`${g.open}: ${g.items[rid].title}`}
+                aria-label={`${g.open}: ${it.title}`}
               >
-                <img
-                  src={renderSrc(rid, 800)}
-                  srcSet={renderSrcSet(rid)}
-                  sizes={i === 0 ? "(max-width: 860px) 100vw, 66vw" : "(max-width: 860px) 100vw, 33vw"}
-                  alt={g.items[rid].caption}
-                  width={1920}
-                  height={1200}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <picture>
+                  <source type="image/avif" srcSet={imgSrcSet(it.id, "avif")} sizes={i === 0 ? "(max-width: 860px) 100vw, 66vw" : "(max-width: 860px) 50vw, 33vw"} />
+                  <img
+                    src={imgSrc(it.id, 800)}
+                    srcSet={imgSrcSet(it.id)}
+                    sizes={i === 0 ? "(max-width: 860px) 100vw, 66vw" : "(max-width: 860px) 50vw, 33vw"}
+                    alt={it.caption}
+                    width={IMG_W}
+                    height={IMG_H}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </button>
               <figcaption>
-                <span className="g-num">{String(i + 2).padStart(2, "0")}</span>
-                <span className="g-title">{g.items[rid].title}</span>
+                <span className="g-num">{formatNumber(locale, i + 1).padStart(2, locale === "ar" ? "٠" : "0")}</span>
+                <span className="g-title">{it.title}</span>
               </figcaption>
             </figure>
           </li>
         ))}
       </ul>
-      <p className="wrap-wide caption">{g.note}</p>
+      <p className="wrap-wide caption">{note}</p>
 
       <dialog
         ref={dialog}
         className="lightbox"
-        aria-label={g.items[id].title}
+        aria-label={cur.title}
         onClose={() => triggers.current[openedFrom.current]?.focus()}
         onKeyDown={(e) => {
           if (e.key === "ArrowRight") step(rtl ? -1 : 1);
@@ -79,9 +107,12 @@ export default function Gallery({ locale }: { locale: Locale }) {
         }}
       >
         <figure className="lightbox-fig">
-          <img src={renderSrc(id, 1600)} alt={g.items[id].caption} width={1920} height={1200} />
+          <picture>
+            <source type="image/avif" srcSet={imgSrc(cur.id, 1600, "avif")} />
+            <img src={imgSrc(cur.id, 1600)} alt={cur.caption} width={IMG_W} height={IMG_H} />
+          </picture>
           <figcaption>
-            <strong>{g.items[id].title}</strong> — {g.items[id].caption}
+            <strong>{cur.title}</strong> — {cur.caption}
           </figcaption>
         </figure>
         <div className="lightbox-bar">

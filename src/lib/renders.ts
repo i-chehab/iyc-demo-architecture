@@ -6,4 +6,3 @@ export const renderSrc = (id: RenderId, w: 800 | 1600 = 1600) => `/renders/${id}
 
 export const renderSrcSet = (id: RenderId) => `${renderSrc(id, 800)} 800w, ${renderSrc(id, 1600)} 1600w`;
 
-export const GALLERY_ORDER: RenderId[] = ["hero_day", "courtyard", "living", "suite", "aerial", "hero_night"];

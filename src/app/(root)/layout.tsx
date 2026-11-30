@@ -3,7 +3,7 @@ import "../globals.css";
 import { fontVars } from "@/lib/fonts";
 
 export const metadata: Metadata = {
-  title: "Villa Rawda — IYC concept demo",
+  title: "Atelier Nawra — IYC concept demo",
   description: "Fictional architecture concept demo by IYC. Choose English or Arabic.",
   robots: { index: false },
 };

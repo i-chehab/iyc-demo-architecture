@@ -33,12 +33,12 @@ export default defineConfig({
     {
       name: "desktop",
       use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, launchOptions: { args: glArgs } },
-      testMatch: /core\.spec\.ts/,
+      testMatch: /(core|site)\.spec\.ts/,
     },
     {
       name: "mobile",
       use: { ...devices["Pixel 7"], launchOptions: { args: glArgs } },
-      testMatch: /core\.spec\.ts/,
+      testMatch: /(core|site)\.spec\.ts/,
     },
     {
       name: "reduced-motion",

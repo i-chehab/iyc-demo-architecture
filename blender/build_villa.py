@@ -804,6 +804,10 @@ SHOTS = {
     "living": ((5.6, -3.9, 1.5), (-4.5, -9.0, 1.35), 18, False, (205, 30), 0.1),
     "suite": ((4.3, -4.1, 5.3), (-1.5, -10.5, 4.95), 18, False, (200, 34), -0.35),
     "aerial": ((33, 30, 27), (0, 0.5, 0), 40, False, (240, 32), 0.0),
+    # v3 additions (rendered with RENDER_ENGINE=CYCLES): pool edge at eye height, and a raking-light
+    # material detail of the pergola, limestone coursing and the suite's timber louvres
+    "terrace": ((10.5, 15.5, 1.6), (-6.0, 4.5, 2.0), 24, False, (250, 16), 0.1),
+    "detail": ((-19.5, 4.2, 1.6), (-15.0, 0.2, 1.9), 40, False, (250, 13), -0.45),
 }
 
 
@@ -1124,7 +1128,22 @@ def render(outdir, shots, scale, samples):
         enrich_materials(night)
         setup_lighting(night, sun)
         sc = bpy.context.scene
-        sc.render.engine = "BLENDER_EEVEE"
+        if os.environ.get("RENDER_ENGINE", "").upper() == "CYCLES":
+            # CPU path tracing (no GPU needed); denoised so modest sample counts stay clean
+            sc.render.engine = "CYCLES"
+            cy = sc.cycles
+            cy.device = "CPU"
+            cy.samples = samples or 96
+            cy.use_denoising = True
+            cy.max_bounces = 6
+            cy.diffuse_bounces = 3
+            cy.glossy_bounces = 2
+            cy.transmission_bounces = 4
+            cy.transparent_max_bounces = 6
+            cy.caustics_reflective = False
+            cy.caustics_refractive = False
+            cy.sample_clamp_indirect = 8.0
+        sc.render.engine = sc.render.engine if sc.render.engine == "CYCLES" else "BLENDER_EEVEE"
         ee = sc.eevee
         for attr, val in (("taa_render_samples", samples or 96), ("use_raytracing", os.environ.get("EEVEE_RT", "1") == "1" and name not in INTERIOR_SHOTS),
                           ("use_shadows", True), ("shadow_ray_count", 3), ("shadow_step_count", 12),

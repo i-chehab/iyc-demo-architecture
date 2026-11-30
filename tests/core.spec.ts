@@ -2,6 +2,9 @@ import { expect, test, type Page } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 
 const SHOTS = "screenshots";
+/** The flagship project page (was the single-page site at /en/ before v3). */
+const VILLA = "/en/projects/villa-rawda/";
+const VILLA_AR = "/ar/projects/villa-rawda/";
 mkdirSync(SHOTS, { recursive: true });
 
 function trackErrors(page: Page) {
@@ -76,11 +79,11 @@ test("root redirects to English", async ({ page }) => {
 
 test("English: hero, disclaimer, CTA and metadata", async ({ page }, info) => {
   const errors = trackErrors(page);
-  await page.goto("/en/");
+  await page.goto(VILLA);
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Villa Rawda");
   await expect(page.getByText(/not a property listing, not a certified floor plan/i).first()).toBeVisible();
-  const cta = page.getByRole("link", { name: /start a conversation with iyc/i });
+  const cta = page.getByRole("link", { name: /start a conversation with iyc/i }).first();
   await expect(cta).toHaveAttribute("href", "https://iyc.global/");
   await expect(cta).toHaveAttribute("target", "_blank");
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /\/og\.jpg$/);
@@ -93,7 +96,7 @@ test("English: hero, disclaimer, CTA and metadata", async ({ page }, info) => {
 
 test("3D explorer: rooms, cutaway, plan sync, day/night", async ({ page }, info) => {
   const errors = trackErrors(page);
-  await page.goto("/en/#explore");
+  await page.goto(`${VILLA}#explore`);
   await waitForModel(page);
   await expect(page.locator(".stage canvas")).toBeVisible();
   await shootStage(page, `${SHOTS}/${info.project.name}-3d-exterior-day.png`);
@@ -127,7 +130,7 @@ test("3D explorer: rooms, cutaway, plan sync, day/night", async ({ page }, info)
 
 test("keyboard control of the model", async ({ page, isMobile }) => {
   test.skip(isMobile, "keyboard flow covered on desktop");
-  await page.goto("/en/#explore");
+  await page.goto(`${VILLA}#explore`);
   await waitForModel(page);
   const canvas = page.locator(".stage-canvas");
   await canvas.focus();
@@ -141,7 +144,7 @@ test("keyboard control of the model", async ({ page, isMobile }) => {
 });
 
 test("floor plan selection drives the explorer", async ({ page }, info) => {
-  await page.goto("/en/#plan");
+  await page.goto(`${VILLA}#plan`);
   const plan = page.locator(".plan-svg");
   await plan.scrollIntoViewIfNeeded();
   await page.locator('.plan-room[aria-label^="Kitchen"]').click();
@@ -161,16 +164,16 @@ test("gallery images load when scrolled into view", async ({ page }) => {
   page.on("response", (r) => {
     if (r.url().includes("/renders/") && r.status() >= 400) failed.push(`${r.status()} ${r.url()}`);
   });
-  await page.goto("/en/");
+  await page.goto(VILLA);
   await page.locator("#gallery").scrollIntoViewIfNeeded();
   for (const img of await page.locator(".gallery-grid img").all()) await img.scrollIntoViewIfNeeded();
   await expectImagesLoaded(page, ".gallery-grid img");
-  expect(await page.locator(".gallery-grid img").count()).toBe(6);
+  expect(await page.locator(".gallery-grid img").count()).toBe(8);
   expect(failed).toEqual([]);
 });
 
 test("explorer layout: controls grouped, panel fits, no sideways scroll", async ({ page, isMobile }) => {
-  await page.goto("/en/#explore");
+  await page.goto(`${VILLA}#explore`);
   await waitForModel(page);
   await expect(page.locator(".stage-hud")).toContainText("Exterior orbit");
   await expect(page.getByRole("group", { name: "Zoom" })).toBeVisible();
@@ -201,7 +204,7 @@ test("explorer layout: controls grouped, panel fits, no sideways scroll", async 
 
 test("plan keeps north up and to the right in both languages", async ({ page }) => {
   for (const locale of ["en", "ar"]) {
-    await page.goto(`/${locale}/#plan`);
+    await page.goto(`/${locale}/projects/villa-rawda/#plan`);
     const svg = (await page.locator(".plan-svg").boundingBox())!;
     const north = (await page.locator(".plan-north").boundingBox())!;
     expect(north.x + north.width / 2, `${locale} north arrow`).toBeGreaterThan(svg.x + svg.width / 2);
@@ -210,7 +213,7 @@ test("plan keeps north up and to the right in both languages", async ({ page }) 
 });
 
 test("gallery lightbox opens and closes", async ({ page }) => {
-  await page.goto("/en/#gallery");
+  await page.goto(`${VILLA}#gallery`);
   const first = page.getByRole("button", { name: /Enlarge: Courtyard/ });
   await first.click();
   const dlg = page.locator("dialog.lightbox");
@@ -224,11 +227,11 @@ test("gallery lightbox opens and closes", async ({ page }) => {
 
 test("Arabic: RTL layout and translated content", async ({ page }, info) => {
   const errors = trackErrors(page);
-  await page.goto("/ar/");
+  await page.goto(VILLA_AR);
   await expect(page.locator("html")).toHaveAttribute("lang", "ar");
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("فيلا الروضة");
-  await expect(page.getByRole("link", { name: "ابدأ محادثة مع IYC" })).toHaveAttribute("href", "https://iyc.global/");
+  await expect(page.getByRole("link", { name: "ابدأ محادثة مع IYC" }).first()).toHaveAttribute("href", "https://iyc.global/");
   // logical layout: the wordmark sits on the right in RTL
   const box = await page.locator(".wordmark").boundingBox();
   const vw = page.viewportSize()!.width;
@@ -247,13 +250,16 @@ test("Arabic: RTL layout and translated content", async ({ page }, info) => {
 
 test("mobile: menu and opt-in model interaction", async ({ page, isMobile }, info) => {
   test.skip(!isMobile, "mobile only");
-  await page.goto("/en/");
-  const menu = page.getByRole("button", { name: "Primary" });
+  await page.goto(VILLA);
+  const menu = page.getByRole("button", { name: "Menu" });
   await menu.click();
   await expect(menu).toHaveAttribute("aria-expanded", "true");
-  await expect(page.getByRole("navigation").getByRole("link", { name: "Plan" })).toBeVisible();
+  const nav = page.getByRole("navigation", { name: "Primary" }).first();
+  await expect(nav.getByRole("link", { name: "Projects" })).toBeVisible();
   await page.screenshot({ path: `${SHOTS}/${info.project.name}-menu.png` });
-  await page.getByRole("navigation").getByRole("link", { name: "Explore" }).click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "Menu" })).toHaveAttribute("aria-expanded", "false");
+  await page.getByRole("link", { name: "Explore the model" }).first().click();
   await waitForModel(page);
   const stage = page.locator(".stage");
   await expect(stage).not.toHaveAttribute("data-engaged", "true");
@@ -265,7 +271,7 @@ test("mobile: menu and opt-in model interaction", async ({ page, isMobile }, inf
 
 test("reduced motion disables decorative animation", async ({ page }) => {
   test.skip(test.info().project.name !== "reduced-motion", "reduced-motion project only");
-  await page.goto("/en/");
+  await page.goto(VILLA);
   const dur = await page.locator(".hero-media img").evaluate((el) => getComputedStyle(el).animationDuration);
   expect(parseFloat(dur)).toBeLessThan(0.01);
   await page.locator("#project .principles li").first().scrollIntoViewIfNeeded();

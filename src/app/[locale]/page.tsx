@@ -1,204 +1,254 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import Header from "@/components/Header";
-import Explorer from "@/components/Explorer";
-import FloorPlan from "@/components/FloorPlan";
-import Gallery from "@/components/Gallery";
-import Reveal from "@/components/Reveal";
-import { ExperienceProvider } from "@/components/ExperienceProvider";
-import { IYC_URL, dictionaries, formatNumber, isLocale } from "@/i18n/content";
-import { interiorArea, poolSize, villa } from "@/lib/villa";
-import { renderSrc, renderSrcSet } from "@/lib/renders";
+import Picture from "@/components/Picture";
+import ProjectCard from "@/components/ProjectCard";
+import SiteFrame, { InquiryBand } from "@/components/SiteFrame";
+import { ARTICLE_SLUGS, PROJECTS } from "@/data/projects";
+import { dictionaries, formatNumber, isLocale } from "@/i18n/content";
+import { site } from "@/i18n/site";
+import { localeParams, pageMeta } from "@/lib/site";
 
-export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+export const generateStaticParams = localeParams;
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) return {};
+  const m = site[locale].meta.home;
+  return pageMeta(locale, "/", m.title, m.description, "terrace", site[locale].home.heroAlt);
+}
+
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = dictionaries[locale];
-  const pool = poolSize();
-  const f = (n: number, d = 0) => formatNumber(locale, n, d);
+  const s = site[locale];
+  const h = s.home;
+  const f = (n: number) => formatNumber(locale, n);
+  const L = (p: string) => `/${locale}${p}`;
+  const [lead, ...rest] = PROJECTS;
 
   return (
-    <>
-      <a className="skip" href="#main">
-        {t.skip}
-      </a>
-      <Header locale={locale} />
-
-      <main id="main" tabIndex={-1}>
-        {/* ---------------------------------------------------------- hero */}
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-media">
-            <img
-              src={renderSrc("hero_day", 1600)}
-              srcSet={renderSrcSet("hero_day")}
-              sizes="100vw"
-              alt={t.hero.alt}
-              width={1920}
-              height={1200}
-              fetchPriority="high"
-              decoding="async"
-            />
+    <SiteFrame locale={locale} disclosure={false}>
+      {/* ---------------------------------------------------------- hero */}
+      <section className="hero home-hero" aria-labelledby="hero-title">
+        <div className="hero-media">
+          <Picture id="terrace" alt={h.heroAlt} sizes="100vw" priority />
+        </div>
+        <div className="hero-copy wrap-wide">
+          <p className="eyebrow hero-kicker">{h.kicker}</p>
+          <h1 id="hero-title" className="display display-home">
+            {h.title}
+          </h1>
+          <p className="hero-lede">{h.lede}</p>
+          <div className="hero-ctas">
+            <Link className="btn btn-dark" href={L("/projects/villa-rawda/")}>
+              {s.common.viewProject}: {s.projects["villa-rawda"].name}
+            </Link>
+            <Link className="btn btn-outline" href={L("/projects/")}>
+              {s.common.allProjects}
+            </Link>
           </div>
-          <div className="hero-copy wrap-wide">
-            <p className="eyebrow hero-kicker">{t.hero.kicker}</p>
-            <h1 id="hero-title" className="display">
-              {t.hero.title}
-            </h1>
-            <p className="hero-lede">{t.hero.lede}</p>
-            <div className="hero-ctas">
-              <a className="btn btn-dark" href="#explore">
-                {t.hero.ctaExplore}
-              </a>
-              <a className="btn btn-outline" href="#plan">
-                {t.hero.ctaPlan}
-              </a>
-            </div>
-          </div>
-          <p className="hero-caption wrap-wide caption">{t.hero.caption}</p>
-        </section>
+        </div>
+        <p className="hero-caption wrap-wide caption">{h.caption}</p>
+      </section>
 
-        <aside className="disclaimer" aria-label={t.badge}>
-          <div className="wrap-wide disclaimer-row">
-            <span className="badge">{t.badge}</span>
-            <p>{t.disclaimer}</p>
-          </div>
-        </aside>
+      <aside className="disclaimer" aria-label={t.badge}>
+        <div className="wrap-wide disclaimer-row">
+          <span className="badge">{t.badge}</span>
+          <p>{t.disclaimer}</p>
+        </div>
+      </aside>
 
-        {/* ---------------------------------------------------------- project */}
-        <section id="project" className="section project" aria-labelledby="project-title">
-          <div className="wrap project-grid">
-            <div className="project-head reveal">
-              <p className="eyebrow">{t.project.label}</p>
-              <h2 id="project-title" className="h2">
-                {t.project.heading}
+      {/* ---------------------------------------------------------- intro */}
+      <section className="section intro" aria-label={t.brand.name}>
+        <div className="wrap intro-grid reveal">
+          <p className="intro-statement">{h.intro}</p>
+          <Link className="link-arrow" href={L("/studio/")}>
+            {h.introLink}
+          </Link>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------- works */}
+      <section className="section works" aria-labelledby="works-title">
+        <div className="wrap-wide section-head head-row">
+          <div>
+            <p className="eyebrow">{h.worksLabel}</p>
+            <h2 id="works-title" className="h2">
+              {h.worksHeading}
+            </h2>
+          </div>
+          <Link className="link-arrow" href={L("/projects/")}>
+            {s.common.allProjects}
+          </Link>
+        </div>
+        <div className="wrap-wide works-grid">
+          <div className="reveal">
+            <ProjectCard locale={locale} p={lead} size="lg" />
+          </div>
+          <div className="works-side">
+            {rest.map((p) => (
+              <div key={p.slug} className="reveal">
+                <ProjectCard locale={locale} p={p} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------- signature: the explorable model */}
+      <section className="section signature" aria-labelledby="sig-title">
+        <div className="wrap-wide sig-grid">
+          <Link href={L("/projects/villa-rawda/#explore")} className="sig-media reveal" aria-label={h.signatureCta}>
+            <Picture id="aerial" alt="" sizes="(max-width: 860px) 100vw, 58vw" />
+            <span className="sig-badge" aria-hidden="true">
+              3D
+            </span>
+          </Link>
+          <div className="sig-copy reveal">
+            <p className="eyebrow">{h.signatureLabel}</p>
+            <h2 id="sig-title" className="h2">
+              {h.signatureHeading}
+            </h2>
+            <p className="lede-sm">{h.signatureBody}</p>
+            <ul className="sig-points">
+              {h.signaturePoints.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
+            <Link className="btn btn-light" href={L("/projects/villa-rawda/#explore")}>
+              {h.signatureCta}
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------- approach */}
+      <section className="section approach" aria-labelledby="approach-title">
+        <div className="wrap">
+          <div className="section-head head-row">
+            <div>
+              <p className="eyebrow">{h.approachLabel}</p>
+              <h2 id="approach-title" className="h2">
+                {h.approachHeading}
               </h2>
             </div>
-            <p className="project-intro reveal">{t.project.intro}</p>
-            <ol className="principles">
-              {t.project.principles.map((p, i) => (
-                <li key={p.title} className="reveal">
-                  <span className="principle-num" aria-hidden="true">
+            <Link className="link-arrow" href={L("/process/")}>
+              {h.approachLink}
+            </Link>
+          </div>
+          <ol className="principles">
+            {h.approach.map((p, i) => (
+              <li key={p.title} className="reveal">
+                <span className="principle-num" aria-hidden="true">
+                  {f(i + 1)}
+                </span>
+                <h3 className="h3">{p.title}</h3>
+                <p>{p.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------- services */}
+      <section className="section services-band" aria-labelledby="services-title">
+        <div className="wrap">
+          <div className="section-head head-row">
+            <div>
+              <p className="eyebrow">{h.servicesLabel}</p>
+              <h2 id="services-title" className="h2">
+                {h.servicesHeading}
+              </h2>
+            </div>
+            <Link className="link-arrow" href={L("/services/")}>
+              {h.servicesLink}
+            </Link>
+          </div>
+          <ul className="svc-list">
+            {s.services.items.map((it, i) => (
+              <li key={it.id} className="reveal">
+                <Link href={L(`/services/#${it.id}`)} className="svc-link">
+                  <span className="svc-num" aria-hidden="true">
                     {f(i + 1)}
                   </span>
-                  <h3 className="h3">{p.title}</h3>
-                  <p>{p.body}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="facts-block reveal">
-              <dl className="facts">
-                <div>
-                  <dt>{t.project.facts.area}</dt>
-                  <dd>
-                    ≈ {f(interiorArea())}
-                    <small> {t.project.facts.unit}</small>
-                  </dd>
-                </div>
-                <div>
-                  <dt>{t.project.facts.levels}</dt>
-                  <dd>{t.project.facts.levelsValue}</dd>
-                </div>
-                <div>
-                  <dt>{t.project.facts.spaces}</dt>
-                  <dd>{f(villa.rooms.length)}</dd>
-                </div>
-                <div>
-                  <dt>{t.project.facts.pool}</dt>
-                  <dd>
-                    {f(pool.length)} × {f(pool.width, 1)}
-                    <small> {locale === "ar" ? "م" : "m"}</small>
-                  </dd>
-                </div>
-              </dl>
-              <p className="caption">{t.project.factsNote}</p>
-            </div>
+                  <span className="svc-title">{it.title}</span>
+                  <span className="svc-line">{it.line}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------------- materials */}
+      <section className="section materials" aria-labelledby="materials-title">
+        <div className="wrap-wide mat-grid">
+          <div className="mat-media reveal">
+            <Picture id="detail" alt={t.gallery.items.detail.caption} sizes="(max-width: 860px) 100vw, 50vw" />
           </div>
-        </section>
-
-        {/* ---------------------------------------------------------- explore + plan */}
-        <ExperienceProvider>
-          <Explorer locale={locale} />
-          <FloorPlan locale={locale} />
-        </ExperienceProvider>
-
-        {/* ---------------------------------------------------------- materials */}
-        <section id="materials" className="section materials" aria-labelledby="materials-title">
-          <div className="wrap materials-grid">
-            <div className="reveal">
-              <p className="eyebrow">{t.materials.label}</p>
-              <h2 id="materials-title" className="h2">
-                {t.materials.heading}
-              </h2>
-              <p className="lede-sm">{t.materials.intro}</p>
-            </div>
-            <ul className="swatches">
-              {t.materials.items.map((m, i) => (
-                <li key={m.name} className="swatch reveal" style={{ "--sw": m.color } as React.CSSProperties}>
-                  <span className="swatch-chip" aria-hidden="true" data-i={i} />
+          <div className="mat-copy reveal">
+            <p className="eyebrow">{h.materialsLabel}</p>
+            <h2 id="materials-title" className="h2">
+              {h.materialsHeading}
+            </h2>
+            <p className="lede-sm">{h.materialsBody}</p>
+            <ul className="swatches swatches-compact">
+              {t.materials.items.map((m) => (
+                <li key={m.name} className="swatch" style={{ "--sw": m.color } as React.CSSProperties}>
+                  <span className="swatch-chip" aria-hidden="true" />
                   <span className="swatch-name">{m.name}</span>
                   <span className="swatch-note">{m.note}</span>
                 </li>
               ))}
             </ul>
+            <Link className="link-arrow" href={L("/journal/five-materials/")}>
+              {h.materialsLink}
+            </Link>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <Gallery locale={locale} />
-
-        {/* ---------------------------------------------------------- studio */}
-        <section id="studio" className="section studio" aria-labelledby="studio-title">
-          <div className="wrap studio-grid">
-            <div className="reveal">
-              <p className="eyebrow">{t.studio.label}</p>
-              <h2 id="studio-title" className="h2">
-                {t.studio.heading}
+      {/* ---------------------------------------------------------- journal */}
+      <section className="section journal-band" aria-labelledby="journal-title">
+        <div className="wrap-wide">
+          <div className="section-head head-row">
+            <div>
+              <p className="eyebrow">{h.journalLabel}</p>
+              <h2 id="journal-title" className="h2">
+                {h.journalHeading}
               </h2>
             </div>
-            <div className="studio-body reveal">
-              {t.studio.body.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-              <dl className="studio-values">
-                {t.studio.values.map((v) => (
-                  <div key={v.k}>
-                    <dt>{v.k}</dt>
-                    <dd>{v.v}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
+            <Link className="link-arrow" href={L("/journal/")}>
+              {s.journal.back}
+            </Link>
           </div>
-        </section>
-
-        {/* ---------------------------------------------------------- inquiry */}
-        <section id="inquire" className="section inquire" aria-labelledby="inquire-title">
-          <div className="wrap inquire-inner reveal">
-            <p className="eyebrow">{t.inquiry.label}</p>
-            <h2 id="inquire-title" className="h2 inquire-title">
-              {t.inquiry.heading}
-            </h2>
-            <p className="lede-sm">{t.inquiry.body}</p>
-            <a className="btn btn-light btn-lg" href={IYC_URL} target="_blank" rel="noopener noreferrer">
-              {t.inquiry.cta}
-              <span aria-hidden="true" className="ext">
-                ↗
-              </span>
-            </a>
-            <p className="caption caption-light">{t.inquiry.note}</p>
+          <div className="article-grid">
+            {ARTICLE_SLUGS.map((a) => {
+              const ar = s.journal.articles[a];
+              return (
+                <article key={a} className="article-card reveal">
+                  <Link href={L(`/journal/${a}/`)} className="card-media" tabIndex={-1} aria-hidden="true">
+                    <Picture id={ar.lead} alt="" sizes="(max-width: 860px) 100vw, 45vw" />
+                  </Link>
+                  <p className="card-tags">
+                    <span>{ar.kicker}</span>
+                    <span>
+                      {ar.readTime} {s.common.min}
+                    </span>
+                  </p>
+                  <h3 className="card-title">
+                    <Link href={L(`/journal/${a}/`)}>{ar.title}</Link>
+                  </h3>
+                  <p className="card-summary">{ar.dek}</p>
+                </article>
+              );
+            })}
           </div>
-        </section>
-      </main>
-
-      <footer className="site-footer">
-        <div className="wrap-wide footer-grid">
-          <p className="footer-line">{t.footer.line}</p>
-          <p className="caption">{t.footer.credits}</p>
-          <p className="caption">{t.footer.licenses}</p>
-          <a href="#main" className="link-arrow up">
-            {t.footer.top}
-          </a>
         </div>
-      </footer>
-      <Reveal />
-    </>
+      </section>
+
+      <InquiryBand locale={locale} />
+    </SiteFrame>
   );
 }

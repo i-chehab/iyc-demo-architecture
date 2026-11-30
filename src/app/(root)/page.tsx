@@ -3,7 +3,7 @@ export default function LanguageGate() {
     <main className="gate">
       <meta httpEquiv="refresh" content="0; url=./en/" />
       <p className="eyebrow">IYC concept demo</p>
-      <h1 className="gate-title">Villa Rawda</h1>
+      <h1 className="gate-title">Atelier Nawra</h1>
       <p className="gate-links">
         <a href="./en/" hrefLang="en">English</a>
         <span aria-hidden="true">·</span>

@@ -9,7 +9,7 @@ export const dirOf = (l: Locale) => (l === "ar" ? "rtl" : "ltr");
 
 export const IYC_URL = "https://iyc.global/";
 
-export type RenderId = "hero_day" | "hero_night" | "courtyard" | "living" | "suite" | "aerial";
+export type RenderId = "hero_day" | "hero_night" | "courtyard" | "living" | "suite" | "aerial" | "terrace" | "detail";
 
 interface RoomCopy {
   name: string;
@@ -123,7 +123,7 @@ const en: Dict = {
   switchTo: { label: "العربية", href: "/ar/", lang: "ar" },
   badge: "IYC concept demo",
   disclaimer:
-    "Atelier Nawra and Villa Rawda are fictional, created by IYC as a design demonstration. This is not a property listing, not a certified floor plan and not a buildable engineering design.",
+    "Atelier Nawra and its projects — Villa Rawda, Dar Sahel and Bustan Pavilion — are fictional, created by IYC as a design demonstration. This is not a property listing, not a certified floor plan and not a buildable engineering design.",
   hero: {
     kicker: "Concept house · Fictional site · 2026",
     title: "Villa Rawda",
@@ -299,6 +299,8 @@ const en: Dict = {
       living: { title: "Living pavilion", caption: "Glazed to the garden, with the floating stone stair." },
       suite: { title: "Principal suite", caption: "Behind the timber louvres on the upper level." },
       aerial: { title: "From above", caption: "The U-shaped plan around its courtyard and pool." },
+      terrace: { title: "Pool terrace", caption: "At the pool's east end, looking back across the water to the courtyard." },
+      detail: { title: "West threshold", caption: "Coursed limestone and the oak entry door in raking afternoon light." },
     },
     open: "Enlarge",
     close: "Close",
@@ -355,7 +357,7 @@ const ar: Dict = {
   switchTo: { label: "English", href: "/en/", lang: "en" },
   badge: "عرض مفاهيمي من IYC",
   disclaimer:
-    "«أتيليه نَوْرة» و«فيلا الروضة» من ابتكار IYC لأغراض العرض التصميمي فقط. هذه ليست قائمة عقارية، ولا مخططًا معتمدًا، ولا تصميمًا هندسيًا قابلًا للتنفيذ.",
+    "«أتيليه نَوْرة» ومشاريعه — «فيلا الروضة» و«دار الساحل» و«جناح البستان» — من ابتكار IYC لأغراض العرض التصميمي فقط. هذه ليست قائمة عقارية، ولا مخططًا معتمدًا، ولا تصميمًا هندسيًا قابلًا للتنفيذ.",
   hero: {
     kicker: "بيت مفاهيمي · موقع متخيَّل · ٢٠٢٦",
     title: "فيلا الروضة",
@@ -531,6 +533,8 @@ const ar: Dict = {
       living: { title: "جناح المعيشة", caption: "مزجَّج نحو الحديقة، مع الدرج الحجري المعلّق." },
       suite: { title: "الجناح الرئيسي", caption: "خلف الشرائح الخشبية في الطابق العلوي." },
       aerial: { title: "من الأعلى", caption: "المخطط على شكل U حول الفناء والمسبح." },
+      terrace: { title: "شرفة المسبح", caption: "من الطرف الشرقي للمسبح، بنظرة إلى الفناء عبر الماء." },
+      detail: { title: "العتبة الغربية", caption: "مداميك الحجر الكلسي وباب المدخل من السنديان في ضوء العصر المائل." },
     },
     open: "تكبير",
     close: "إغلاق",
@@ -568,5 +572,4 @@ const ar: Dict = {
 
 export const dictionaries: Record<Locale, Dict> = { en, ar };
 
-export const formatNumber = (l: Locale, n: number, digits = 0) =>
-  new Intl.NumberFormat(l === "ar" ? "ar-u-nu-arab" : "en", { maximumFractionDigits: digits }).format(n);
+export { formatNumber } from "./format";

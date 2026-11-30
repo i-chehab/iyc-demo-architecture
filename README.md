@@ -1,14 +1,37 @@
-# IYC Creative Demo D03 — Villa Rawda (interactive architectural experience)
+# IYC Creative Demo D03 — Atelier Nawra (architecture studio website)
 
-> **Status: release candidate (v2), frozen.** Visual quality approved for the IYC concept showcase.
+> **v3: multi-page website** built on the frozen v2 Villa Rawda experience (still intact at
+> `/en/projects/villa-rawda/`). See `docs/REPORT.md` for what changed, test results and open gaps.
 >
-> **IYC concept demo.** "Atelier Nawra" and "Villa Rawda" are fictional. This is not client work,
-> not a property listing, not a certified floor plan and not a buildable engineering design.
+> **IYC concept demo.** "Atelier Nawra", "Villa Rawda", "Dar Sahel" and "Bustan Pavilion" are
+> fictional. This is not client work, not a property listing, not a certified floor plan and not a
+> buildable engineering design. All images are procedural renders, not photographs.
 
-A static, bilingual (English / Arabic RTL) website for a fictional architecture studio presenting an
-original courtyard villa concept: explorable 3D model with room hotspots and camera transitions,
-day/night lighting, a schematic floor plan generated from the same data as the model, narrative,
-gallery and an inquiry CTA to https://iyc.global/. No backend, no database, no trackers.
+A static, bilingual (English / Arabic RTL) website for a fictional architecture, interiors and
+landscape studio: home, projects index with filters, three project pages (one with the explorable
+3D villa, room hotspots, cutaway, day/night and a synchronised floor plan), studio, services,
+process, journal with two essays, contact with a local brief planner, and an "about this demo"
+disclosure page. Inquiry CTAs go to https://iyc.global/. No backend, no database, no forms that
+submit, no cookies, no trackers.
+
+## Routes
+
+All pages exist under `/en/` and `/ar/` (static HTML, trailing slash, deep-linkable):
+
+| Path | Page |
+|---|---|
+| `/` | language gate → `/en/` |
+| `/{locale}/` | home: hero, selected works, the 3D model as signature feature, approach, services, materials, journal, inquiry |
+| `/{locale}/projects/` | projects index; `?type=house\|pavilion` and `?status=model\|study` filters are kept in the URL |
+| `/{locale}/projects/villa-rawda/` | flagship: hero, `#project`, `#explore` (3D), `#plan`, `#materials`, `#gallery`, related works |
+| `/{locale}/projects/dar-sahel/`, `/{locale}/projects/bustan-pavilion/` | concept studies: context, design intent, indicative figures, gallery, related |
+| `/{locale}/studio/`, `/services/`, `/process/` | studio, services (`#architecture`, `#interiors`, `#landscape`), process + FAQ |
+| `/{locale}/journal/`, `/journal/courtyard-climate/`, `/journal/five-materials/` | essays |
+| `/{locale}/contact/` | brief planner (runs locally, copy-to-clipboard, nothing sent) + IYC CTA |
+| `/{locale}/about-this-demo/` | disclosure: fiction, image provenance, privacy, licences |
+| any other path | bilingual `404.html` |
+
+The language switch keeps the current page and `#section`.
 
 ## Requirements
 
@@ -30,6 +53,7 @@ pnpm build              # static export to ./out
 pnpm start              # serve ./out on http://127.0.0.1:4173 (dependency-free Node server)
 
 pnpm test:e2e           # Playwright, headless (software WebGL via SwiftShader: slow but GPU-free)
+pnpm exec playwright test tests/site.spec.ts   # website journeys only (routes, nav, filters, planner…)
 PW_HEADED=1 pnpm test:e2e   # same suite in a visible Chrome on the real GPU (much faster)
 ```
 
@@ -37,11 +61,28 @@ Tests build nothing themselves: run `pnpm build` first. They start their own ser
 and write screenshots to `./screenshots/`.
 
 Projects: `desktop` (1440×900), `mobile` (Pixel 7 emulation, touch), `reduced-motion`,
-`no-webgl` (Chrome launched with `--disable-webgl --disable-3d-apis`).
+`no-webgl` (Chrome launched with `--disable-webgl --disable-3d-apis`). `tests/core.spec.ts` covers the
+3D explorer/plan/gallery (v2, now on the Villa Rawda page); `tests/site.spec.ts` covers every route
+in both locales, navigation, language switching, filters, galleries, the brief planner, 320/375/412 px
+overflow and writes representative screenshots to `screenshots/v3/`.
 
 ## Assets
 
-All 3D and imagery is generated from code — see `ASSET_LICENSES.md`.
+All 3D and imagery is generated from code — see `ASSET_LICENSES.md` and `docs/IMAGE_BRIEFS.md`.
+
+v3 additions (no GPU needed; Cycles on CPU). Without a Blender install, the pip `bpy` wheel works:
+`python3 -m venv .bpy && .bpy/bin/pip install bpy==5.1.2`, then replace
+`blender -b --factory-startup -P <script> --` with `.bpy/bin/python scripts/bpy-run.py <script> --`
+(for `build_villa.py` also set `VILLA_CHILD=1`, which renders all shots in one process).
+
+```bash
+RENDER_ENGINE=CYCLES blender -b --factory-startup -P blender/build_villa.py -- --render .renders-raw --shots terrace,detail --samples 96
+blender -b --factory-startup -P blender/build_studies.py -- --render .renders-raw --samples 96   # Dar Sahel + Bustan Pavilion
+MAGICK=convert node scripts/encode-renders.mjs      # grade → 800/1600 WebP + OG crops (omit MAGICK with ImageMagick 7)
+python3 scripts/make-avif.py                        # AVIF next to every WebP (Pillow ≥ 11.2)
+```
+
+About 2.5–4 min per 1920×1200 shot at 96 samples on 4 CPU cores (measured in the build session).
 
 ```bash
 pnpm assets:model       # Blender → public/models/villa.glb   (~6 s, 1.6 MB)
@@ -133,8 +174,8 @@ The host must:
 
 - serve `out/` at the **domain root**. A sub-path needs `basePath` in `next.config.ts` plus prefixed
   absolute `/renders/`, `/models/` and `/og.jpg` URLs, and has not been tested;
-- resolve directory URLs to `index.html`. Routes are `/` (language gate), `/en/` and `/ar/`, with
-  trailing slashes;
+- resolve directory URLs to `index.html`. Routes are `/` (language gate) and the `/en/…` and `/ar/…`
+  pages listed under Routes, with trailing slashes;
 - send `.glb` as `model/gltf-binary`;
 - compress text and the GLB with gzip or brotli. The GLB is 1.6 MB raw and about 0.7 MB gzipped;
 - cache `/_next/static/*` as `public, max-age=31536000, immutable` (hashed names). `/renders/*`,
@@ -164,7 +205,7 @@ It needs network access to pull `node:22-alpine` and `nginx:1.27-alpine` and to 
 ### Remaining limitations
 
 - Pages ship `robots: noindex, nofollow` on purpose (concept demo). To allow indexing, change this
-  in `src/app/[locale]/layout.tsx`.
+  in `pageMeta()` in `src/lib/site.ts`. There is deliberately no sitemap while pages are noindex.
 - There is no analytics or contact form by design. The inquiry CTA links to https://iyc.global/.
 - Performance has only been observed on one Intel UHD iGPU: 3D ready in under 6 s and roughly
   55–60 fps at desktop size, both before the v2 polish. There are no Lighthouse or real mobile-device

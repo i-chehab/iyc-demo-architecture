@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test("no WebGL: still images, room descriptions and plan remain usable", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto("/en/#explore");
+  await page.goto("/en/projects/villa-rawda/#explore");
   await expect(page.getByText("3D view unavailable on this device")).toBeVisible();
   await expect(page.locator(".stage canvas")).toHaveCount(0);
   const still = page.locator(".stage-still");
