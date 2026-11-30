@@ -109,7 +109,8 @@ export default function Gallery({
         <figure className="lightbox-fig">
           <picture>
             <source type="image/avif" srcSet={imgSrc(cur.id, 1600, "avif")} />
-            <img src={imgSrc(cur.id, 1600)} alt={cur.caption} width={IMG_W} height={IMG_H} />
+            {/* lazy: a closed <dialog> is not rendered, so nothing is fetched until the lightbox opens */}
+            <img src={imgSrc(cur.id, 1600)} alt={cur.caption} width={IMG_W} height={IMG_H} loading="lazy" />
           </picture>
           <figcaption>
             <strong>{cur.title}</strong> — {cur.caption}

@@ -2965,3 +2965,50 @@ html[dir="rtl"] .footer-h {
     min-height: 48px;
   }
 }
+
+/* AI-generated editorial concept images (src/lib/editorial.ts): an on-image label wherever one appears */
+.hero-media,
+.svc-frame {
+  position: relative;
+}
+.ai-badge {
+  position: absolute;
+  top: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1;
+  max-width: calc(100% - 1.5rem);
+  padding: 4px 9px;
+  border-radius: 2px;
+  background: rgb(24 21 17 / 0.74);
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+:lang(ar) .ai-badge {
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 0.8rem;
+}
+.svc-figure {
+  margin: 0;
+}
+.svc-figure figcaption {
+  margin-top: 0.75rem;
+}
+/* Study headers overlap the kicker and title onto the image's lower edge. The editorial images have
+   detailed foregrounds (planting, gravel), so fade that edge to paper and set the kicker in ink. */
+.study-hero--editorial .hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgb(243 238 230 / 0) 50%, rgb(243 238 230 / 0.72) 78%, rgb(243 238 230 / 0.95) 100%);
+  pointer-events: none;
+}
+.study-hero--editorial .hero-kicker {
+  color: var(--ink-2);
+  text-shadow: none;
+}

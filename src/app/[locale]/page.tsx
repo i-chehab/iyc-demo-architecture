@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import EditorialPicture, { AiBadge } from "@/components/EditorialPicture";
 import Picture from "@/components/Picture";
 import ProjectCard from "@/components/ProjectCard";
 import SiteFrame, { InquiryBand } from "@/components/SiteFrame";
@@ -32,7 +33,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* ---------------------------------------------------------- hero */}
       <section className="hero home-hero" aria-labelledby="hero-title">
         <div className="hero-media">
-          <Picture id="terrace" alt={h.heroAlt} sizes="100vw" priority />
+          <EditorialPicture id="hero_day_inspiration" alt={s.editorial.alt.hero_day_inspiration} sizes="100vw" priority />
+          <AiBadge label={s.common.aiLabel} />
         </div>
         <div className="hero-copy wrap-wide">
           <p className="eyebrow hero-kicker">{h.kicker}</p>
@@ -49,7 +51,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </Link>
           </div>
         </div>
-        <p className="hero-caption wrap-wide caption">{h.caption}</p>
+        <p className="hero-caption wrap-wide caption">{s.editorial.homeCaption}</p>
       </section>
 
       <aside className="disclaimer" aria-label={t.badge}>

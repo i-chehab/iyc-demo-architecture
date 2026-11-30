@@ -4,6 +4,7 @@
  * no awards, named people, clients, built work, prices or market availability are claimed.
  */
 import type { ArticleSlug, ProjectSlug, Status, Typology } from "@/data/projects";
+import type { EditorialId } from "@/lib/editorial";
 import type { ImageId } from "@/lib/images";
 import type { Locale } from "./content";
 
@@ -71,6 +72,18 @@ export interface SiteDict {
     contactCta: string;
     figure: string;
     min: string;
+    /** short on-image label for AI-generated editorial images */
+    aiLabel: string;
+  };
+  /** AI-generated editorial concept images (see src/lib/editorial.ts); never used for model-exact views */
+  editorial: {
+    alt: Record<EditorialId, string>;
+    /** home hero caption (Villa Rawda-inspired image) */
+    homeCaption: string;
+    /** concept-study hero caption (Dar Sahel, Bustan Pavilion) */
+    studyCaption: string;
+    /** caption under the Interiors service image */
+    servicesCaption: string;
   };
   types: Record<Typology, string>;
   statuses: Record<Status, string>;
@@ -79,7 +92,6 @@ export interface SiteDict {
     kicker: string;
     title: string;
     lede: string;
-    caption: string;
     heroAlt: string;
     intro: string;
     introLink: string;
@@ -249,6 +261,24 @@ const en: SiteDict = {
     contactCta: "Plan an inquiry",
     figure: "Fig.",
     min: "min read",
+    aiLabel: "AI-generated concept image",
+  },
+  editorial: {
+    alt: {
+      hero_day_inspiration:
+        "AI-generated concept image: a limestone villa with a timber-louvred upper volume, olive trees and a long pool on a paved terrace in late-afternoon light.",
+      living_inspiration:
+        "AI-generated concept image: a living room with a beamed timber ceiling, a stone wall, linen sofas and a timber table, opening through tall glazed doors to a terrace under a flowering pergola.",
+      sahel_hero_inspiration:
+        "AI-generated concept image: a white upper volume with a timber pergola above a dry-stone lower storey and an infinity pool, on terraced slopes with olives and pines, the sea beyond.",
+      bustan_hero_inspiration:
+        "AI-generated concept image: a garden pavilion of five shallow brick vaults with glazed bays and a long table inside, reflected in a stone basin and framed by lemon trees and cypresses.",
+    },
+    homeCaption:
+      "Inspired by Villa Rawda — AI-generated concept image. It is not the explorable model, not a photograph and not a real property or client project; the model-exact renders are on the project page.",
+    studyCaption:
+      "Inspiration view — AI-generated concept image. It is not a render of this study's massing model, not a photograph and not a built project; the study's own renders are in the gallery below.",
+    servicesCaption: "Illustrative interior — AI-generated concept image. It does not show a room from any of the three projects.",
   },
   types: { house: "House", pavilion: "Pavilion" },
   statuses: { model: "Explorable model", study: "Concept study" },
@@ -292,7 +322,7 @@ const en: SiteDict = {
     kicker: "Atelier Nawra · architecture, interiors & landscape",
     title: "Houses of shade, stone and water.",
     lede: "We design homes and garden buildings for hot, bright places — rooms arranged around courtyards, terraces and trees, built from a short palette that ages well.",
-    caption: "Villa Rawda, concept house — from the east end of the pool, looking back to the courtyard. Procedural render.",
+    /** alt text of the home page's social image (the terrace render); the on-page hero uses editorial.alt */
     heroAlt: "Concept render: a limestone villa with a timber-louvred upper volume seen across a long pool and a paved terrace.",
     intro:
       "Atelier Nawra is an imagined practice created by IYC. Its work is fictional, but the way it is presented here is real: project pages you can read, a model you can walk around, and essays that explain the thinking.",
@@ -332,7 +362,7 @@ const en: SiteDict = {
     label: "Projects",
     heading: "Work in concept.",
     intro:
-      "Every project here is an unbuilt concept by a fictional studio. None is for sale, none has a real address, and the images are renders, not photographs.",
+      "Every project here is an unbuilt concept by a fictional studio. None is for sale, none has a real address, and no image is a photograph: the project images are renders, and a few clearly labelled editorial images are AI-generated concepts.",
     filterType: "Typology",
     filterStatus: "Status",
     all: "All",
@@ -494,7 +524,7 @@ const en: SiteDict = {
     faqLabel: "Questions",
     faq: [
       { q: "Is Atelier Nawra a real practice?", a: "No. The studio, its projects and this process were invented by IYC for a design demonstration. Nothing on this site is an offer of services." },
-      { q: "Are the project images photographs?", a: "No. They are renders of procedural 3D models made for this site. No real house, site or client is shown." },
+      { q: "Are the project images photographs?", a: "No. The project images are renders of procedural 3D models made for this site; a few editorial images, labelled where they appear, are AI-generated concept images. No real house, site or client is shown." },
       { q: "Why show a process for a fictional studio?", a: "Because a credible studio website explains how work happens, not only what it looks like. This page shows how that story could be told." },
     ],
   },
@@ -625,7 +655,7 @@ const en: SiteDict = {
     intro: "This website is a concept demonstration by IYC. It is designed to feel like a real studio's site, so it is important to be clear about what it is.",
     sections: [
       { title: "Fictional studio and projects", body: "Atelier Nawra, Villa Rawda, Dar Sahel and Bustan Pavilion are invented. They are not client work, not property listings and not buildable designs. Floor plans and figures are schematic and indicative." },
-      { title: "How the images were made", body: "Every image is a render of a procedural 3D model generated in Blender by scripts in this project. No photographs, stock images, AI-generated images or third-party 3D assets are used. Renders are labelled as such wherever they appear." },
+      { title: "How the images were made", body: "The project galleries, the explorer stills and the other project images are renders of procedural 3D models generated in Blender by scripts in this project, and are labelled as renders. Four editorial images — the home page hero, the Dar Sahel and Bustan Pavilion headers and cards, and the Interiors service image — are AI-generated concept images supplied by the project owner (ChatGPT image generation). They are impressions, not renders of the models, and each is labelled where it appears. No photographs, stock images or third-party 3D assets are used." },
       { title: "The 3D model", body: "The Villa Rawda model and its floor plan are generated from one data file, so they always match. The model loads only when you reach it, and the page works without WebGL." },
       { title: "Privacy", body: "No cookies, analytics, trackers or forms. The brief planner runs entirely in your browser and sends nothing. External links go only to iyc.global." },
       { title: "Typefaces and licences", body: "Instrument Serif, IBM Plex Sans, IBM Plex Sans Arabic and Noto Naskh Arabic, under the SIL Open Font License, self-hosted. A full asset record is kept in the project repository (ASSET_LICENSES.md)." },
@@ -676,6 +706,24 @@ const ar: SiteDict = {
     contactCta: "خطّط لاستفسارك",
     figure: "شكل",
     min: "دقائق قراءة",
+    aiLabel: "صورة مفاهيمية مولَّدة بالذكاء الاصطناعي",
+  },
+  editorial: {
+    alt: {
+      hero_day_inspiration:
+        "صورة مفاهيمية مولَّدة بالذكاء الاصطناعي: فيلا من الحجر الكلسي يعلوها حجم بشرائح خشبية، مع أشجار زيتون ومسبح طويل على شرفة مبلّطة في ضوء آخر النهار.",
+      living_inspiration:
+        "صورة مفاهيمية مولَّدة بالذكاء الاصطناعي: غرفة معيشة بسقف من روافد خشبية وجدار حجري وأرائك من الكتان وطاولة خشبية، تنفتح عبر أبواب زجاجية عالية على شرفة تحت عريشة مزهرة.",
+      sahel_hero_inspiration:
+        "صورة مفاهيمية مولَّدة بالذكاء الاصطناعي: حجم علوي أبيض تعلوه عريشة خشبية فوق طابق سفلي من الحجر الجاف ومسبح بحافة متلاشية، على سفوح مدرّجة بأشجار الزيتون والصنوبر، والبحر في الأفق.",
+      bustan_hero_inspiration:
+        "صورة مفاهيمية مولَّدة بالذكاء الاصطناعي: جناح حديقة من خمسة أقبية آجرّية منخفضة بفتحات مزجّجة وطاولة طويلة في الداخل، ينعكس في حوض حجري وتحيط به أشجار الليمون والسرو.",
+    },
+    homeCaption:
+      "مستوحاة من فيلا الروضة — صورة مفاهيمية مولَّدة بالذكاء الاصطناعي. ليست النموذج القابل للاستكشاف، ولا صورة فوتوغرافية، ولا عقارًا أو مشروع عميل حقيقيًا؛ التصوّرات المطابقة للنموذج في صفحة المشروع.",
+    studyCaption:
+      "منظر استلهامي — صورة مفاهيمية مولَّدة بالذكاء الاصطناعي. ليست تصوّرًا لنموذج الكتلة في هذه الدراسة، ولا صورة فوتوغرافية، ولا مشروعًا مبنيًا؛ تصوّرات الدراسة نفسها في المعرض أدناه.",
+    servicesCaption: "داخلية توضيحية — صورة مفاهيمية مولَّدة بالذكاء الاصطناعي. لا تُظهر غرفة من أيّ من المشاريع الثلاثة.",
   },
   types: { house: "بيت", pavilion: "جناح حديقة" },
   statuses: { model: "نموذج قابل للاستكشاف", study: "دراسة مفاهيمية" },
@@ -719,7 +767,6 @@ const ar: SiteDict = {
     kicker: "أتيليه نَوْرة · عمارة وتصميم داخلي وتنسيق مواقع",
     title: "بيوتٌ من الظلّ والحجر والماء.",
     lede: "نصمّم بيوتًا ومبانيَ حدائق للأماكن الحارّة المشمسة — غرفًا تنتظم حول الأفنية والشرفات والأشجار، من لوحة قصيرة من المواد تزداد جمالًا مع الزمن.",
-    caption: "فيلا الروضة، بيت مفاهيمي — من الطرف الشرقي للمسبح بنظرة نحو الفناء. تصوّر إجرائي.",
     heroAlt: "تصوّر مفاهيمي: فيلا من الحجر الكلسي يعلوها حجم بشرائح خشبية، تُرى عبر مسبح طويل وشرفة مبلّطة.",
     intro:
       "أتيليه نَوْرة ممارسة متخيَّلة ابتكرتها IYC. أعمالها من نسج الخيال، لكنّ طريقة عرضها هنا حقيقية: صفحات مشاريع تُقرأ، ونموذج يُستكشَف بالتجوّل حوله، ومقالات تشرح الفكرة.",
@@ -759,7 +806,7 @@ const ar: SiteDict = {
     label: "المشاريع",
     heading: "أعمال في طور المفهوم.",
     intro:
-      "كلّ مشروع هنا مفهوم غير مبنيّ لاستوديو متخيَّل. لا شيء منها معروض للبيع، ولا عنوان حقيقي لأيّ منها، والصور تصوّرات مولَّدة لا صور فوتوغرافية.",
+      "كلّ مشروع هنا مفهوم غير مبنيّ لاستوديو متخيَّل. لا شيء منها معروض للبيع، ولا عنوان حقيقي لأيّ منها، ولا صورة فوتوغرافية بينها: صور المشاريع تصوّرات مولَّدة، وبضع صور تحريرية موسومة بوضوح مولَّدة بالذكاء الاصطناعي.",
     filterType: "النوع",
     filterStatus: "الحالة",
     all: "الكل",
@@ -921,7 +968,7 @@ const ar: SiteDict = {
     faqLabel: "أسئلة",
     faq: [
       { q: "هل أتيليه نَوْرة ممارسة حقيقية؟", a: "لا. ابتكرت IYC الاستوديو ومشاريعه ومنهج العمل هذا لعرض تصميمي. لا شيء في هذا الموقع عرضٌ لخدمات." },
-      { q: "هل صور المشاريع فوتوغرافية؟", a: "لا. إنها تصوّرات لنماذج ثلاثية الأبعاد إجرائية صُنعت لهذا الموقع. لا يظهر فيها بيت أو موقع أو عميل حقيقي." },
+      { q: "هل صور المشاريع فوتوغرافية؟", a: "لا. صور المشاريع تصوّرات لنماذج ثلاثية الأبعاد إجرائية صُنعت لهذا الموقع، وبضع صور تحريرية موسومة حيث تظهر هي صور مفاهيمية مولَّدة بالذكاء الاصطناعي. لا يظهر فيها بيت أو موقع أو عميل حقيقي." },
       { q: "لماذا نعرض منهج عمل لاستوديو متخيَّل؟", a: "لأنّ موقع الاستوديو الموثوق يشرح كيف يجري العمل، لا كيف يبدو فقط. تُظهر هذه الصفحة كيف يمكن أن تُروى هذه الحكاية." },
     ],
   },
@@ -1052,7 +1099,7 @@ const ar: SiteDict = {
     intro: "هذا الموقع عرض مفاهيمي من IYC، صُمّم ليبدو كموقع استوديو حقيقي، لذلك من المهمّ أن نوضّح ما هو.",
     sections: [
       { title: "استوديو ومشاريع متخيَّلة", body: "«أتيليه نَوْرة» و«فيلا الروضة» و«دار الساحل» و«جناح البستان» كلّها مبتكَرة. ليست أعمالًا لعملاء، ولا قوائم عقارية، ولا تصاميم قابلة للتنفيذ. المخططات والأرقام تخطيطية وتقديرية." },
-      { title: "كيف صُنعت الصور", body: "كلّ صورة تصوّرٌ لنموذج ثلاثي الأبعاد إجرائي وُلِّد في Blender بنصوص برمجية ضمن هذا المشروع. لا صور فوتوغرافية، ولا صور أرشيفية، ولا صور مولَّدة بالذكاء الاصطناعي، ولا نماذج من أطراف أخرى. وتُوسَم التصوّرات بذلك أينما ظهرت." },
+      { title: "كيف صُنعت الصور", body: "معارض المشاريع وصور المستكشف الثابتة وسائر صور المشاريع تصوّراتٌ لنماذج ثلاثية الأبعاد إجرائية وُلِّدت في Blender بنصوص برمجية ضمن هذا المشروع، وتُوسَم بأنها تصوّرات. أمّا أربع صور تحريرية — صورة رأس الصفحة الرئيسية، وصورتا رأس دار الساحل وجناح البستان وبطاقتاهما، وصورة خدمة التصميم الداخلي — فهي صور مفاهيمية مولَّدة بالذكاء الاصطناعي قدّمها صاحب المشروع (توليد الصور في ChatGPT). إنها انطباعات لا تصوّرات للنماذج، وكلّ منها موسومة حيث تظهر. لا صور فوتوغرافية، ولا صور أرشيفية، ولا نماذج من أطراف أخرى." },
       { title: "النموذج الثلاثي الأبعاد", body: "يُولَّد نموذج فيلا الروضة ومخططها من ملف بيانات واحد، فيتطابقان دائمًا. لا يُحمَّل النموذج إلّا حين تصل إليه، وتعمل الصفحة من دون WebGL." },
       { title: "الخصوصية", body: "لا ملفات تعريف ارتباط، ولا تحليلات، ولا متتبّعات، ولا نماذج. يعمل مخطِّط الموجز كلّيًا في متصفّحك ولا يرسل شيئًا. والروابط الخارجية تذهب إلى iyc.global فقط." },
       { title: "الخطوط والتراخيص", body: "Instrument Serif وIBM Plex Sans وIBM Plex Sans Arabic وNoto Naskh Arabic، بموجب رخصة SIL المفتوحة للخطوط، ومستضافة ذاتيًا. ويُحفظ سجلّ كامل للأصول في مستودع المشروع (ASSET_LICENSES.md)." },

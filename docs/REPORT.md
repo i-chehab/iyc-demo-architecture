@@ -48,6 +48,10 @@ CTA now appears twice per page so the check uses `.first()`, the mobile menu but
 | Dar Sahel ×4, Bustan Pavilion ×4 | **New**, `blender/build_studies.py`, procedural |
 | AVIF for all, per-page OG crops | **New** |
 
+> **Superseded in part (2026-11-30):** four owner-supplied AI-generated editorial images were later
+> integrated as separately labelled placements; the renders described here are unchanged. See
+> `docs/IMAGE_INTEGRATION_REPORT.md`.
+
 No photographs, stock, AI-generated or third-party assets. An image-generation connector (credit
 based) was available in the session; it was not used — paid assets are out of scope, and it could
 not keep Villa Rawda consistent with the model. **Visual realism is not complete:** the renders are

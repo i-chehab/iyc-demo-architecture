@@ -1,3 +1,4 @@
+import EditorialPicture, { AiBadge } from "@/components/EditorialPicture";
 import Gallery from "@/components/Gallery";
 import Picture from "@/components/Picture";
 import { formatNumber } from "@/i18n/format";
@@ -13,9 +14,16 @@ export default function Study({ locale, p }: { locale: Locale; p: ProjectMeta })
   const lead = c.captions[p.lead]!;
   return (
     <>
-      <section className="hero study-hero" aria-labelledby="hero-title">
+      <section className={`hero study-hero${p.editorial ? " study-hero--editorial" : ""}`} aria-labelledby="hero-title">
         <div className="hero-media">
-          <Picture id={p.lead} alt={lead.caption} sizes="100vw" priority />
+          {p.editorial ? (
+            <>
+              <EditorialPicture id={p.editorial} alt={s.editorial.alt[p.editorial]} sizes="100vw" priority />
+              <AiBadge label={s.common.aiLabel} />
+            </>
+          ) : (
+            <Picture id={p.lead} alt={lead.caption} sizes="100vw" priority />
+          )}
         </div>
         <div className="hero-copy wrap-wide">
           <p className="eyebrow hero-kicker">{c.kicker}</p>
@@ -29,7 +37,13 @@ export default function Study({ locale, p }: { locale: Locale; p: ProjectMeta })
           </p>
         </div>
         <p className="hero-caption wrap-wide caption">
-          {s.common.figure} 01 — {lead.title}. {s.common.renderNote}
+          {p.editorial ? (
+            s.editorial.studyCaption
+          ) : (
+            <>
+              {s.common.figure} 01 — {lead.title}. {s.common.renderNote}
+            </>
+          )}
         </p>
       </section>
 

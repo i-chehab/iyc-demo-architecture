@@ -8,3 +8,4 @@ next-env.d.ts
 .audit-worktrees/
 .renders-raw/
 screenshots/v3/
+.editorial-raw/

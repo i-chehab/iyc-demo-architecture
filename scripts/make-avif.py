@@ -12,6 +12,8 @@ if not features.check("avif"):
     sys.exit("Pillow was built without AVIF support")
 
 root = sys.argv[1] if len(sys.argv) > 1 else "public/renders"
+if "editorial" in os.path.normpath(root).split(os.sep):
+    sys.exit("public/editorial is encoded from its PNG sources by scripts/encode-editorial.py")
 for name in sorted(os.listdir(root)):
     if not name.endswith(".webp"):
         continue

@@ -49,6 +49,12 @@ const OG = new Set(["hero_day", "terrace", "detail", "courtyard", "sahel_hero", 
 for (const f of readdirSync(src).filter((f) => f.endsWith(".png"))) {
   const id = basename(f, ".png");
   if (only && !only.has(id)) continue;
+  // AI-generated editorial images are not renders: never grade them or write them into public/renders
+  // (they have their own pipeline, scripts/encode-editorial.py -> public/editorial/).
+  if (id.endsWith("_inspiration")) {
+    console.warn("skipped", f, "(editorial image; use scripts/encode-editorial.py)");
+    continue;
+  }
   const graded = post(join(src, f), id);
   for (const w of [1600, 800]) {
     const dest = join(out, `${id}-${w}.webp`);

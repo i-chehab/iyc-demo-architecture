@@ -5,7 +5,10 @@
 >
 > **IYC concept demo.** "Atelier Nawra", "Villa Rawda", "Dar Sahel" and "Bustan Pavilion" are
 > fictional. This is not client work, not a property listing, not a certified floor plan and not a
-> buildable engineering design. All images are procedural renders, not photographs.
+> buildable engineering design. No image is a photograph: the project images are procedural renders,
+> and four editorial images (home hero, Dar Sahel and Bustan Pavilion headers/cards, Interiors service
+> image) are owner-supplied AI-generated concept images, labelled as such where they appear
+> (see `docs/IMAGE_INTEGRATION_REPORT.md`).
 
 A static, bilingual (English / Arabic RTL) website for a fictional architecture, interiors and
 landscape studio: home, projects index with filters, three project pages (one with the explorable
@@ -68,7 +71,17 @@ overflow and writes representative screenshots to `screenshots/v3/`.
 
 ## Assets
 
-All 3D and imagery is generated from code — see `ASSET_LICENSES.md` and `docs/IMAGE_BRIEFS.md`.
+All 3D and render imagery is generated from code — see `ASSET_LICENSES.md` and `docs/IMAGE_BRIEFS.md`.
+The four AI-generated editorial images are the exception: they are owner-supplied PNGs with their own
+pipeline, kept apart from the renders (`public/editorial/`, never `public/renders/`):
+
+```bash
+# put the four approved PNGs in .editorial-raw/ (git-ignored); the script checks their SHA-256 first
+python3 scripts/encode-editorial.py   # → public/editorial/<id>-{800,<min(1600,native)>}.{avif,webp}, no grading
+```
+
+`encode-renders.mjs` skips `*_inspiration` files and `make-avif.py` refuses `public/editorial`, so the
+render pipeline cannot overwrite or re-grade them. Details: `docs/IMAGE_INTEGRATION_REPORT.md`.
 
 v3 additions (no GPU needed; Cycles on CPU). Without a Blender install, the pip `bpy` wheel works:
 `python3 -m venv .bpy && .bpy/bin/pip install bpy==5.1.2`, then replace

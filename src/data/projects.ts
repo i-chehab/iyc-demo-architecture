@@ -1,3 +1,4 @@
+import type { EditorialId } from "@/lib/editorial";
 import type { ImageId } from "@/lib/images";
 
 export type ProjectSlug = "villa-rawda" | "dar-sahel" | "bustan-pavilion";
@@ -10,6 +11,11 @@ export interface ProjectMeta {
   type: Typology;
   status: Status;
   lead: ImageId;
+  /**
+   * Optional AI-generated editorial concept image shown on the project card and page header instead
+   * of `lead`. Labelled in place; the gallery, OG image and any model views keep the renders.
+   */
+  editorial?: EditorialId;
   /** gallery order (the lead is always first) */
   images: ImageId[];
   related: ProjectSlug[];
@@ -29,6 +35,7 @@ export const PROJECTS: ProjectMeta[] = [
     type: "house",
     status: "study",
     lead: "sahel_hero",
+    editorial: "sahel_hero_inspiration",
     images: ["sahel_hero", "sahel_pool", "sahel_living", "sahel_dusk"],
     related: ["villa-rawda", "bustan-pavilion"],
   },
@@ -37,6 +44,7 @@ export const PROJECTS: ProjectMeta[] = [
     type: "pavilion",
     status: "study",
     lead: "bustan_hero",
+    editorial: "bustan_hero_inspiration",
     images: ["bustan_hero", "bustan_interior", "bustan_detail", "bustan_dusk"],
     related: ["villa-rawda", "dar-sahel"],
   },
