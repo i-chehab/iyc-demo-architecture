@@ -151,7 +151,7 @@ variables at request time. Nothing has been deployed, and no DNS has been change
 ```bash
 corepack enable
 pnpm install --frozen-lockfile
-SITE_URL=https://<your-domain> pnpm build      # writes ./out (about 4.7 MB)
+SITE_URL=https://<your-domain> pnpm build      # writes ./out (about 9.1 MB)
 ```
 
 `SITE_URL` is only read at build time. It becomes the absolute base for the Open Graph image,
@@ -198,7 +198,7 @@ It needs network access to pull `node:22-alpine` and `nginx:1.27-alpine` and to 
 - **Build machine:** Node 22, pnpm 10.34.9, and network access to the npm registry. The first
   install took ~18 min on this machine's slow link. No Blender, GPU or ImageMagick is needed, because
   the generated assets are in `public/`.
-- **Hosting:** static file hosting with HTTPS for about 4.7 MB of files, with no server-side compute.
+- **Hosting:** static file hosting with HTTPS for about 9.1 MB of files, with no server-side compute.
 - **Visitors:** WebGL for the 3D explorer. Without it the page falls back to still renders, and the
   plan, text and gallery keep working.
 

@@ -6,10 +6,10 @@
   --paper-3: #ddd2bf;
   --ink: #1d1915;
   --ink-2: #5b5146;
-  --ink-3: #8a7e70;
+  --ink-3: #6b6052; /* v3: darkened from #8a7e70 for 4.5:1 small-text contrast */
   --stone: #d9c8ab;
   --timber: #94623f;
-  --accent: #a45a2a;
+  --accent: #954f22; /* v3: darkened from #a45a2a for small-text contrast */
   --olive: #6d7556;
   --night: #15130f;
   --night-2: #221e19;
@@ -2941,7 +2941,7 @@ html[dir="rtl"] .footer-h {
   margin-top: 0.5rem;
 }
 .home-hero .hero-media {
-  height: min(68svh, 780px);
+  height: min(56svh, 680px);
 }
 @media (max-width: 860px) {
   .home-hero .hero-copy {
@@ -2949,5 +2949,19 @@ html[dir="rtl"] .footer-h {
   }
   .home-hero .hero-media {
     height: 46svh;
+  }
+}
+
+/* mobile menu: 48px touch targets */
+@media (max-width: 960px) {
+  .nav li a {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding-block: 10px;
+  }
+  .nav li a.nav-cta {
+    justify-content: center;
+    min-height: 48px;
   }
 }

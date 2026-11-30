@@ -146,6 +146,7 @@ test("projects index: filters, URL state, deep links and empty state", async ({ 
   await page.goto("/ar/projects/?status=study");
   await expect(cards.filter({ visible: true })).toHaveCount(2);
   await expect(page.getByRole("radio", { name: "دراسة مفاهيمية" })).toBeChecked();
+  await page.waitForTimeout(400); // let the chip colour transition finish before capturing
   await page.screenshot({ path: `${SHOTS}/${info.project.name}-ar-projects-filtered.png` });
   // keyboard: radios are reachable and operable
   await page.goto("/en/projects/");
@@ -203,11 +204,11 @@ test("contact: brief planner works locally and sends nothing", async ({ page, co
   await page.goto("/en/contact/");
   await expect(page.getByText("Choose at least one answer to see a summary.")).toBeVisible();
   await expect(page.getByRole("button", { name: "Copy summary" })).toBeDisabled();
-  await page.getByText("A garden pavilion", { exact: true }).click();
-  await page.getByText("I have a site", { exact: true }).click();
-  await page.getByText("Coast", { exact: true }).click();
-  await page.getByText("Water in the garden", { exact: true }).click();
-  await page.getByText("Privacy", { exact: true }).click();
+  await page.getByRole("radio", { name: "A garden pavilion" }).check();
+  await page.getByRole("radio", { name: "I have a site" }).check();
+  await page.getByRole("radio", { name: "Coast", exact: true }).check();
+  await page.getByRole("checkbox", { name: "Water in the garden" }).check();
+  await page.getByRole("checkbox", { name: "Privacy" }).check();
   const summary = page.locator(".bp-lines");
   await expect(summary).toContainText("A garden pavilion");
   await expect(summary).toContainText("Water in the garden, Privacy");
@@ -224,8 +225,8 @@ test("contact: brief planner works locally and sends nothing", async ({ page, co
 
 test("Arabic contact: planner summary uses Arabic separators", async ({ page }) => {
   await page.goto("/ar/contact/");
-  await page.getByText("ماء في الحديقة", { exact: true }).click();
-  await page.getByText("الخصوصية", { exact: true }).click();
+  await page.getByRole("checkbox", { name: "ماء في الحديقة" }).check();
+  await page.getByRole("checkbox", { name: "الخصوصية" }).check();
   await expect(page.locator(".bp-lines")).toContainText("ماء في الحديقة، الخصوصية");
 });
 
